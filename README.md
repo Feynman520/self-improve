@@ -24,7 +24,7 @@ Everything stays on your machine. There is no telemetry.
 |---|---|
 | Records | one markdown file per lesson, `SELF_IMPROVE_DIR/records/` (default `.self-improve/` in cwd) |
 | Ripeness | token-overlap similarity tuned on real Korean/English lessons; the model confirms before applying |
-| Rules | written only inside `<!-- self-improve:begin … end -->` in AGENTS.md (or CLAUDE.md); human text untouched; per-file cap; file lock |
+| Rules | written only inside `<!-- self-improve:begin … end -->` in AGENTS.md (or CLAUDE.md); human text untouched; no rule-count cap; file lock |
 | Level | narrowest common ancestor folder that already has an instruction file, never above `root` |
 | Skills | authored centrally in `SELF_IMPROVE_DIR/skills/<name>/SKILL.md`, copied to each agent's skills dir as `si-<name>` |
 | Scripts | `SELF_IMPROVE_DIR/scripts/`, must use `_guard.mjs` / `_guard.py`: preview by default, `--apply` to run, auto-trusted after 3 successes |
@@ -77,7 +77,6 @@ node server/cli.js status
 {
   "root": "C:\\workspace",
   "path_aliases": { "C:\\old\\workspace": "C:\\workspace" },
-  "rule_cap": 30,
   "ripe_threshold": { "default": 2, "오해": 3 },
   "mine_days": 30,
   "candidates_per_session": 3,

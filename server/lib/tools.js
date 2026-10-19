@@ -159,7 +159,7 @@ export function applyRule(base, { record_ids = [], rule_text = '', level = '' })
   try {
     withLock(base, 'managed', () => {
       if (cfg.root && sameDir(normalizePath(cfg.root, cfg.path_aliases), lvl)) ensureBlock(file, { instructions: INSTRUCTIONS });
-      upsertRule(file, { id: art.rule_id, text, records: ids }, { cap: cfg.rule_cap });
+      upsertRule(file, { id: art.rule_id, text, records: ids });
     });
   } catch (e) {
     retireArtifact(base, art.id, `apply failed: ${e.message}`);

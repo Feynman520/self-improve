@@ -35,7 +35,6 @@ export function defaultConfig(env = process.env) {
   return {
     root: env.SELF_IMPROVE_ROOT || '',
     path_aliases: {},
-    rule_cap: 30,
     ripe_threshold: { default: 2, '오해': 3 },
     mine_days: 30,
     candidates_per_session: 3,

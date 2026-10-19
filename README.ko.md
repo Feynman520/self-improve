@@ -77,7 +77,6 @@ node server/cli.js status
 {
   "root": "C:\\작업공간",
   "path_aliases": { "C:\\옛\\작업공간": "C:\\작업공간" },
-  "rule_cap": 30,
   "ripe_threshold": { "default": 2, "오해": 3 },
   "mine_days": 30,
   "candidates_per_session": 3,

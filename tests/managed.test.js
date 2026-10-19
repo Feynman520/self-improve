@@ -8,7 +8,7 @@ import { pickLevel, commonAncestor, normalizePath, ensureInstructionFile } from 
 
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'si-')); }
 
-test('managed block: 사람 글 보존, 규칙 추가/제거, CRLF 유지, 상한', () => {
+test('managed block: 사람 글 보존, 규칙 추가/제거, CRLF 유지, 개수 상한 없음', () => {
   const f = path.join(tmp(), 'AGENTS.md');
   fs.writeFileSync(f, '# 제목\r\n\r\n사람 규칙 1\r\n', 'utf8');
   ensureBlock(f, { instructions: '### 지시문\n- 하나' });
@@ -25,7 +25,8 @@ test('managed block: 사람 글 보존, 규칙 추가/제거, CRLF 유지, 상�
   assert.equal(removeRule(f, 'R-001'), true);
   assert.equal(removeRule(f, 'R-001'), false);
   assert.equal(readRules(f).instructions.startsWith('### 지시문'), true);
-  assert.throws(() => upsertRule(f, { id: 'R-003', text: 'C' }, { cap: 1 }), /rule cap/);
+  for (let i = 100; i < 160; i++) upsertRule(f, { id: `R-${i}`, text: `규칙 ${i}` });
+  assert.equal(readRules(f).rules.length, 61);
   // human text after the block also survives
   fs.appendFileSync(f, '\r\n뒤에 쓴 사람 글\r\n');
   upsertRule(f, { id: 'R-004', text: 'D' });

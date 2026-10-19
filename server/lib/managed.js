@@ -69,15 +69,10 @@ export function ensureBlock(file, { instructions } = {}) {
   return writeBlock(file, (cur) => ({ ...cur, instructions: instructions ?? cur.instructions }));
 }
 
-export function upsertRule(file, rule, { cap = 30 } = {}) {
+export function upsertRule(file, rule) {
   return writeBlock(file, (cur) => {
     const rules = cur.rules.filter((r) => r.id !== rule.id);
     rules.push({ id: rule.id, text: rule.text, records: rule.records || [] });
-    if (rules.length > cap) {
-      const err = new Error(`rule cap (${cap}) reached in ${file} — consolidate or revoke rules first`);
-      err.code = 'RULE_CAP';
-      throw err;
-    }
     return { ...cur, rules };
   });
 }

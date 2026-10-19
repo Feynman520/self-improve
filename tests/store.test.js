@@ -56,7 +56,7 @@ test('withLock: 잠금 중첩 시 대기 후 획득, 예외 시 해제', () => {
 test('config: 기본값 + 사용자 병합', () => {
   const b = tmp();
   const d = loadConfig(b, { CLAUDE_CONFIG_DIR: 'C:\\cc', CODEX_HOME: 'C:\\cx' });
-  assert.equal(d.rule_cap, 30);
+  assert.equal('rule_cap' in d, false);
   assert.equal(d.agents.claude.skills, path.join('C:\\cc', 'skills'));
   saveConfig(b, { root: 'C:\\w', ripe_threshold: { '오해': 4 } });
   const c = loadConfig(b, { CLAUDE_CONFIG_DIR: 'C:\\cc', CODEX_HOME: 'C:\\cx' });
